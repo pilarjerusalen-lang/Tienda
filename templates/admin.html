@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Panel administrador</h3>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Usuarios</h5>
+        <a href="{{ url_for('admin_nuevo_usuario') }}" class="btn btn-sm btn-success mb-2">Nuevo usuario</a>
+        <table class="table table-sm">
+          <thead><tr><th>Usuario</th><th>Rol</th><th>Deuda</th></tr></thead>
+          <tbody>
+            {% for u in usuarios %}
+            <tr><td>{{ u.nombre }}</td><td>{{ u.rol }}</td><td>{{ '%.2f'|format(u.deuda_total) }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Productos</h5>
+        <a href="{{ url_for('admin_nuevo_producto') }}" class="btn btn-sm btn-primary mb-2">Agregar producto</a>
+        <table class="table table-sm">
+          <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+          <tbody>
+            {% for p in productos %}
+            <tr><td>{{ p.nombre }}</td><td>{{ '%.2f'|format(p.precio) }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Registrar deuda por producto</h5>
+        <form action="{{ url_for('admin_agregar_deuda') }}" method="post" id="form-deuda">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Usuario</label>
+              <select name="usuario_id" class="form-select" required>
+                {% for u in usuarios %}
+                <option value="{{ u.id }}">{{ u.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Producto</label>
+              <select name="producto_id" id="producto_id" class="form-select" required onchange="cargarPrecio()">
+                <option value="">-- seleccionar --</option>
+                {% for p in productos %}
+                <option value="{{ p.id }}" data-precio="{{ p.precio }}">{{ p.nombre }} (Bs {{ '%.2f'|format(p.precio) }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Precio (auto)</label>
+              <input id="precio" class="form-control" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Fecha</label>
+              <input name="fecha" type="date" class="form-control" value="{{ '' }}">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Descripción (opcional)</label>
+              <input name="descripcion" class="form-control">
+            </div>
+            <div class="col-12 mt-2">
+              <button class="btn btn-success">Registrar deuda</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Deudas recientes</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>Usuario</th><th>Producto</th><th>Monto</th><th>Fecha</th><th>Descripción</th><th>Acción</th></tr></thead>
+            <tbody>
+              {% for d in deudas %}
+              <tr>
+                <td>{{ d.usuario }}</td>
+                <td>{{ d.producto or '-' }}</td>
+                <td>{{ '%.2f'|format(d.monto) }}</td>
+                <td>{{ d.fecha }}</td>
+                <td>{{ d.descripcion }}</td>
+                <td>
+                  <form action="{{ url_for('admin_eliminar_deuda', did=d.id) }}" method="post" style="display:inline" onsubmit="return confirm('Eliminar deuda?')">
+                    <button class="btn btn-sm btn-danger">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function cargarPrecio(){
+  const sel = document.getElementById('producto_id');
+  const precioInput = document.getElementById('precio');
+  const val = sel.options[sel.selectedIndex].getAttribute('data-precio') || '';
+  precioInput.value = val ? parseFloat(val).toFixed(2) : '';
+}
+</script>
+
+{% endblock %}

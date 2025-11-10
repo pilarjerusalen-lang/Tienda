@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Agregar producto</h4>
+<form method="post">
+  <div class="mb-3">
+    <label>Nombre del producto</label>
+    <input name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Precio</label>
+    <input name="precio" type="number" step="0.01" class="form-control" required>
+  </div>
+  <button class="btn btn-primary">Agregar</button>
+</form>
+{% endblock %}

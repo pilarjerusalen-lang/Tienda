@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Mi panel</h3>
+<p><strong>{{ resumen.nombre }}</strong></p>
+<p>Total a pagar: <strong>{{ '%.2f'|format(resumen.deuda_total) }}</strong></p>
+
+<h5>Deudas</h5>
+<table class="table">
+  <thead><tr><th>Producto</th><th>Monto</th><th>Fecha</th><th>Descripción</th></tr></thead>
+  <tbody>
+    {% for d in deudas %}
+      <tr><td>{{ d.producto or '-' }}</td><td>{{ '%.2f'|format(d['monto']) }}</td><td>{{ d['fecha'] }}</td><td>{{ d['descripcion'] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

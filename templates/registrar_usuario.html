@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Crear usuario</h4>
+<form method="post">
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Contraseña</label>
+    <input name="contraseña" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Rol</label>
+    <select name="rol" class="form-select">
+      <option value="usuario">usuario</option>
+      <option value="admin">admin</option>
+    </select>
+  </div>
+  <button class="btn btn-success">Crear</button>
+</form>
+{% endblock %}
